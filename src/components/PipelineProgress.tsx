@@ -63,15 +63,15 @@ export default function PipelineProgress({ params }: PipelineProgressProps) {
     <div className="max-w-3xl mx-auto animate-fade-in">
       {/* Title */}
       <div className="text-center mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[hsl(188_94%_55%/0.3)] bg-[hsl(188_94%_55%/0.08)] mb-4">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-sky-200 bg-sky-50 mb-4">
           <Loader2 className="w-3.5 h-3.5 text-primary animate-spin" />
           <span className="text-xs font-mono text-primary tracking-wide">PIPELINE EXECUTING</span>
         </div>
-        <h2 className="text-2xl font-bold text-white mb-1">Processing your request</h2>
-        <p className="text-sm text-[hsl(215_20%_55%)]">
+        <h2 className="text-2xl font-bold text-slate-950 mb-1">Processing your request</h2>
+        <p className="text-sm text-slate-600">
           Scraping <span className="font-mono text-primary">{params.jobCount}</span> jobs from LinkedIn
         </p>
-        <p className="text-xs font-mono text-[hsl(215_20%_35%)] mt-1 max-w-lg mx-auto truncate px-4">
+        <p className="text-xs font-mono text-slate-400 mt-1 max-w-lg mx-auto truncate px-4">
           {params.linkedinUrl}
         </p>
       </div>
@@ -79,16 +79,16 @@ export default function PipelineProgress({ params }: PipelineProgressProps) {
       {/* Progress bar */}
       <div className="card p-6 mb-4">
         <div className="flex items-center justify-between mb-2 text-xs font-mono">
-          <span className="text-[hsl(215_20%_55%)]">Overall progress</span>
+          <span className="text-slate-500">Overall progress</span>
           <span className="text-primary">{progressPct}%</span>
         </div>
-        <div className="h-2 rounded-full bg-[hsl(220_15%_18%)] overflow-hidden">
+        <div className="h-2 rounded-full bg-sky-100 overflow-hidden">
           <div
             className="h-full gradient-primary rounded-full transition-all duration-700 ease-out"
             style={{ width: `${progressPct}%` }}
           />
         </div>
-        <div className="flex items-center justify-between mt-2 text-xs font-mono text-[hsl(215_20%_40%)]">
+        <div className="flex items-center justify-between mt-2 text-xs font-mono text-slate-500">
           <span>Stage {Math.min(currentStage + 1, PIPELINE_STAGES.length)} of {PIPELINE_STAGES.length}</span>
           <span>Elapsed: {elapsed}s</span>
         </div>
@@ -107,7 +107,7 @@ export default function PipelineProgress({ params }: PipelineProgressProps) {
               key={stage.id}
               className={`card px-4 py-3.5 flex items-center gap-4 transition-all duration-300 ${
                 isRunning
-                  ? "border-[hsl(188_94%_55%/0.5)] bg-[hsl(188_94%_55%/0.06)] animate-pulse-glow"
+                  ? "border-[hsl(222_89%_56%/0.35)] bg-[hsl(222_89%_56%/0.06)] animate-pulse-glow"
                   : isDone
                   ? "border-[hsl(142_71%_45%/0.3)] bg-[hsl(142_71%_45%/0.04)]"
                   : "opacity-40"
@@ -121,7 +121,7 @@ export default function PipelineProgress({ params }: PipelineProgressProps) {
                     ? "bg-[hsl(142_71%_45%/0.15)]"
                     : isRunning
                     ? "bg-[hsl(188_94%_55%/0.15)]"
-                    : "bg-[hsl(220_15%_16%)]"
+                    : "bg-slate-100"
                 }`}
               >
                 {isDone ? (
@@ -129,7 +129,7 @@ export default function PipelineProgress({ params }: PipelineProgressProps) {
                 ) : isRunning ? (
                   <Loader2 className="w-4 h-4 text-primary animate-spin" />
                 ) : (
-                  <Icon className="w-4 h-4 text-[hsl(215_20%_40%)]" />
+                  <Icon className="w-4 h-4 text-slate-400" />
                 )}
               </div>
 
@@ -137,12 +137,12 @@ export default function PipelineProgress({ params }: PipelineProgressProps) {
               <div className="flex-1 min-w-0">
                 <p
                   className={`text-sm font-medium ${
-                    isDone ? "text-[hsl(142_71%_45%)]" : isRunning ? "text-white" : "text-[hsl(215_20%_40%)]"
+                    isDone ? "text-[hsl(142_71%_38%)]" : isRunning ? "text-slate-950" : "text-slate-400"
                   }`}
                 >
                   {stage.label}
                 </p>
-                <p className="text-xs text-[hsl(215_20%_40%)] font-mono mt-0.5">
+                <p className="text-xs text-slate-500 font-mono mt-0.5">
                   {stage.sublabel}
                 </p>
               </div>
@@ -160,7 +160,7 @@ export default function PipelineProgress({ params }: PipelineProgressProps) {
                   </span>
                 )}
                 {status === "pending" && (
-                  <span className="text-xs font-mono text-[hsl(215_20%_30%)] px-2 py-0.5">
+                  <span className="text-xs font-mono text-slate-400 px-2 py-0.5">
                     PENDING
                   </span>
                 )}
@@ -172,20 +172,20 @@ export default function PipelineProgress({ params }: PipelineProgressProps) {
 
       {/* Extended wait message — appears after animation completes */}
       {animationDone && (
-        <div className="mt-4 card px-4 py-3.5 border-[hsl(38_92%_60%/0.25)] bg-[hsl(38_92%_60%/0.04)] flex items-center gap-3">
+        <div className="mt-4 card px-4 py-3.5 border-[hsl(38_92%_60%/0.3)] bg-[hsl(38_92%_60%/0.09)] flex items-center gap-3">
           <Loader2 className="w-4 h-4 text-[hsl(38_92%_60%)] animate-spin flex-shrink-0" />
           <div>
             <p className="text-xs font-medium text-[hsl(38_92%_60%)]">Finalizing results…</p>
-            <p className="text-xs text-[hsl(215_20%_45%)] font-mono mt-0.5">
+            <p className="text-xs text-slate-500 font-mono mt-0.5">
               GPT-4 is still scoring — typically 2–5 min for {params.jobCount} jobs. Do not close this tab.
             </p>
           </div>
-          <span className="ml-auto text-xs font-mono text-[hsl(215_20%_40%)]">{elapsed}s</span>
+          <span className="ml-auto text-xs font-mono text-slate-500">{elapsed}s</span>
         </div>
       )}
 
       {!animationDone && (
-        <p className="text-center text-xs text-[hsl(215_20%_35%)] font-mono mt-6">
+        <p className="text-center text-xs text-slate-400 font-mono mt-6">
           Do not close this tab — results will load automatically
         </p>
       )}

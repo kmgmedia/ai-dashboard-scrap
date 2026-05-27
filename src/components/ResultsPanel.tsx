@@ -47,11 +47,11 @@ export default function ResultsPanel({ result, params, onReset, durationSeconds 
             <CheckCircle2 className="w-3.5 h-3.5 text-[hsl(142_71%_45%)]" />
             <span className="text-xs font-mono text-[hsl(142_71%_45%)] tracking-wide">PIPELINE COMPLETE</span>
           </div>
-          <h2 className="text-2xl font-bold text-white">
+          <h2 className="text-2xl font-bold text-slate-950">
             Pipeline Results
           </h2>
-          <p className="text-xs text-[hsl(215_20%_45%)] font-mono mt-1 max-w-lg truncate">{params.linkedinUrl}</p>
-          <p className="text-xs text-[hsl(215_20%_45%)] font-mono mt-0.5">
+          <p className="text-xs text-slate-500 font-mono mt-1 max-w-lg truncate">{params.linkedinUrl}</p>
+          <p className="text-xs text-slate-500 font-mono mt-0.5">
             {ts} · {params.jobCount} jobs requested
             {durationSeconds && <> · Completed in {durationSeconds}s</>}
             {result.execution_id && <> · Run ID: {result.execution_id}</>}
@@ -59,7 +59,7 @@ export default function ResultsPanel({ result, params, onReset, durationSeconds 
         </div>
         <button
           onClick={onReset}
-          className="flex items-center gap-2 text-sm text-[hsl(215_20%_55%)] hover:text-white border border-[hsl(220_15%_20%)] hover:border-[hsl(220_15%_30%)] px-3 py-2 rounded-lg transition-all"
+          className="flex items-center gap-2 text-sm text-slate-600 hover:text-slate-950 border border-sky-100 hover:border-sky-300 px-3 py-2 rounded-lg transition-all"
         >
           <RotateCcw className="w-4 h-4" />
           New Run
@@ -69,22 +69,22 @@ export default function ResultsPanel({ result, params, onReset, durationSeconds 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         {[
-          { icon: BarChart2, label: "Scraped",   value: result.stats.total_scraped,   color: "text-[hsl(215_20%_70%)]" },
-          { icon: TrendingUp, label: "Evaluated", value: result.stats.total_evaluated, color: "text-[hsl(215_20%_70%)]" },
+          { icon: BarChart2, label: "Scraped",   value: result.stats.total_scraped,   color: "text-slate-600" },
+          { icon: TrendingUp, label: "Evaluated", value: result.stats.total_evaluated, color: "text-slate-600" },
           { icon: CheckCircle2, label: "Passed",  value: result.stats.total_passed,    color: "text-primary" },
           { icon: FileText,   label: "Resumes",   value: result.stats.total_resumes,   color: "text-[hsl(142_71%_45%)]" },
         ].map(({ icon: Icon, label, value, color }) => (
           <div key={label} className="card p-4 text-center">
             <Icon className={`w-5 h-5 mx-auto mb-1.5 ${color}`} />
             <p className={`text-2xl font-bold font-mono ${color}`}>{value}</p>
-            <p className="text-xs text-[hsl(215_20%_45%)] mt-0.5">{label}</p>
+            <p className="text-xs text-slate-500 mt-0.5">{label}</p>
           </div>
         ))}
       </div>
 
       {/* Filters & sort */}
       <div className="card p-3 mb-4 flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-1.5 text-xs text-[hsl(215_20%_50%)]">
+        <div className="flex items-center gap-1.5 text-xs text-slate-500">
           <SlidersHorizontal className="w-3.5 h-3.5" />
           <span className="font-mono">Filter:</span>
         </div>
@@ -95,8 +95,8 @@ export default function ResultsPanel({ result, params, onReset, durationSeconds 
               onClick={() => setFilter(opt)}
               className={`text-xs font-mono px-2.5 py-1 rounded transition-all ${
                 filter === opt
-                  ? "bg-[hsl(188_94%_55%/0.15)] text-primary border border-[hsl(188_94%_55%/0.3)]"
-                  : "text-[hsl(215_20%_45%)] border border-[hsl(220_15%_20%)] hover:border-[hsl(220_15%_30%)] hover:text-white"
+                  ? "bg-[hsl(222_89%_56%/0.1)] text-primary border border-[hsl(222_89%_56%/0.25)]"
+                  : "text-slate-500 border border-sky-100 hover:border-sky-300 hover:text-slate-950"
               }`}
             >
               {opt === "all" ? "All" : opt === "apply" ? "Apply Only" : opt === "high" ? "Score ≥ 80" : "Score 60–79"}
@@ -105,11 +105,11 @@ export default function ResultsPanel({ result, params, onReset, durationSeconds 
         </div>
 
         <div className="ml-auto flex items-center gap-1.5">
-          <Clock className="w-3.5 h-3.5 text-[hsl(215_20%_45%)]" />
+          <Clock className="w-3.5 h-3.5 text-slate-500" />
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as SortOption)}
-            className="text-xs font-mono bg-[hsl(220_15%_9%)] border border-[hsl(220_15%_20%)] text-[hsl(215_20%_60%)] rounded px-2 py-1 focus:outline-none focus:border-[hsl(188_94%_55%)]"
+            className="text-xs font-mono bg-white border border-sky-100 text-slate-600 rounded px-2 py-1 focus:outline-none focus:border-[hsl(222_89%_56%)]"
           >
             <option value="score_desc">Score: High → Low</option>
             <option value="score_asc">Score: Low → High</option>
@@ -119,14 +119,14 @@ export default function ResultsPanel({ result, params, onReset, durationSeconds 
       </div>
 
       {/* Job count */}
-      <p className="text-xs text-[hsl(215_20%_45%)] font-mono mb-3">
+      <p className="text-xs text-slate-500 font-mono mb-3">
         Showing {filteredJobs.length} of {result.jobs.length} results
       </p>
 
       {/* Job list */}
       {filteredJobs.length === 0 ? (
         <div className="card p-10 text-center">
-          <p className="text-[hsl(215_20%_45%)] text-sm">No jobs match the current filter.</p>
+          <p className="text-slate-500 text-sm">No jobs match the current filter.</p>
           <button
             onClick={() => setFilter("all")}
             className="mt-3 text-xs text-primary font-mono hover:underline"
@@ -143,13 +143,13 @@ export default function ResultsPanel({ result, params, onReset, durationSeconds 
       )}
 
       {/* Footer */}
-      <div className="mt-8 pt-6 border-t border-[hsl(220_15%_18%)] flex items-center justify-between">
-        <p className="text-xs text-[hsl(215_20%_35%)] font-mono">
+      <div className="mt-8 pt-6 border-t border-sky-100 flex items-center justify-between">
+        <p className="text-xs text-slate-400 font-mono">
           Full audit trail logged to Google Sheets
         </p>
         <button
           onClick={onReset}
-          className="flex items-center gap-2 text-sm font-medium text-primary hover:text-white border border-[hsl(188_94%_55%/0.3)] hover:border-[hsl(188_94%_55%)] px-4 py-2 rounded-lg transition-all"
+          className="flex items-center gap-2 text-sm font-medium text-primary hover:text-slate-950 border border-[hsl(222_89%_56%/0.25)] hover:border-[hsl(222_89%_56%)] px-4 py-2 rounded-lg transition-all"
         >
           <RotateCcw className="w-4 h-4" />
           Run Another Search

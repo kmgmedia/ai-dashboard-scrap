@@ -8,8 +8,8 @@
   }
 
   body {
-    background-color: hsl(220 18% 8%);
-    color: hsl(210 40% 98%);
+    background-color: hsl(195 55% 97%);
+    color: hsl(222 47% 11%);
     font-family: "Inter", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
@@ -20,17 +20,17 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: hsl(220 15% 14%);
+    background: hsl(199 58% 93%);
     border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, hsl(188 94% 55%), hsl(193 82% 35%));
+    background: linear-gradient(180deg, hsl(188 94% 44%), hsl(222 89% 56%));
     border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(188 94% 65%);
+    background: hsl(188 94% 38%);
   }
 }
 
@@ -40,8 +40,8 @@
   }
 
   @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 6px hsl(188 94% 55% / 0.4); }
-    50%       { box-shadow: 0 0 18px hsl(188 94% 55% / 0.8); }
+    0%, 100% { box-shadow: 0 0 6px hsl(188 94% 44% / 0.24); }
+    50%       { box-shadow: 0 0 18px hsl(222 89% 56% / 0.34); }
   }
 
   @keyframes spin-slow {
@@ -69,22 +69,23 @@
   .animate-slide-in    { animation: slide-in 0.3s ease-out both; }
 
   .glass {
-    background: hsl(220 15% 12% / 0.8);
-    border: 1px solid hsl(220 15% 20%);
+    background: hsl(0 0% 100% / 0.76);
+    border: 1px solid hsl(199 58% 86%);
     backdrop-filter: blur(8px);
   }
 
   .card {
-    background: hsl(220 15% 12%);
-    border: 1px solid hsl(220 15% 20%);
+    background: hsl(0 0% 100%);
+    border: 1px solid hsl(199 58% 86%);
     border-radius: 0.75rem;
+    box-shadow: 0 12px 30px hsl(222 89% 56% / 0.07);
   }
 
   .gradient-primary {
-    background: linear-gradient(135deg, hsl(188 94% 55%), hsl(193 82% 31%));
+    background: linear-gradient(135deg, hsl(187 100% 43%), hsl(222 89% 56%), hsl(268 84% 63%));
   }
 
-  .text-primary { color: hsl(188 94% 55%); }
-  .bg-primary   { background-color: hsl(188 94% 55%); }
-  .border-primary { border-color: hsl(188 94% 55%); }
+  .text-primary { color: hsl(222 89% 50%); }
+  .bg-primary   { background-color: hsl(222 89% 56%); }
+  .border-primary { border-color: hsl(222 89% 56%); }
 }

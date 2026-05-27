@@ -29,7 +29,7 @@ function ScoreBadge({ score }: { score: number }) {
 export default function JobCard({ job, index }: JobCardProps) {
   return (
     <div
-      className="card p-5 hover:border-[hsl(188_94%_55%/0.3)] transition-all duration-200 animate-fade-in"
+      className="card p-5 hover:border-[hsl(222_89%_56%/0.28)] transition-all duration-200 animate-fade-in"
       style={{ animationDelay: `${index * 0.06}s` }}
     >
       {/* Header row */}
@@ -39,8 +39,8 @@ export default function JobCard({ job, index }: JobCardProps) {
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h3 className="font-semibold text-white text-base leading-tight">{job.title}</h3>
-              <p className="text-sm text-[hsl(215_20%_60%)] mt-0.5">{job.company}</p>
+              <h3 className="font-semibold text-slate-950 text-base leading-tight">{job.title}</h3>
+              <p className="text-sm text-slate-600 mt-0.5">{job.company}</p>
             </div>
 
             {/* Apply recommendation */}
@@ -51,7 +51,7 @@ export default function JobCard({ job, index }: JobCardProps) {
                   Apply
                 </div>
               ) : (
-                <div className="flex items-center gap-1 text-xs font-mono text-[hsl(215_20%_40%)] bg-[hsl(220_15%_16%)] px-2 py-1 rounded">
+                <div className="flex items-center gap-1 text-xs font-mono text-slate-500 bg-slate-100 px-2 py-1 rounded">
                   <ThumbsDown className="w-3 h-3" />
                   Skip
                 </div>
@@ -60,7 +60,7 @@ export default function JobCard({ job, index }: JobCardProps) {
           </div>
 
           {/* Location + date */}
-          <div className="flex items-center gap-3 mt-1 text-xs text-[hsl(215_20%_45%)] font-mono">
+          <div className="flex items-center gap-3 mt-1 text-xs text-slate-500 font-mono">
             {job.location && (
               <span className="flex items-center gap-1">
                 <MapPin className="w-3 h-3" />
@@ -75,8 +75,8 @@ export default function JobCard({ job, index }: JobCardProps) {
 
       {/* Rationale */}
       {job.rationale && (
-        <div className="mt-4 p-3 rounded-lg bg-[hsl(220_15%_9%)] border border-[hsl(220_15%_18%)]">
-          <p className="text-xs text-[hsl(215_20%_55%)] leading-relaxed">{job.rationale}</p>
+        <div className="mt-4 p-3 rounded-lg bg-sky-50 border border-sky-100">
+          <p className="text-xs text-slate-600 leading-relaxed">{job.rationale}</p>
         </div>
       )}
 
@@ -100,11 +100,11 @@ export default function JobCard({ job, index }: JobCardProps) {
         {/* Missing */}
         {job.missing_skills?.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5">
-            <XCircle className="w-3.5 h-3.5 text-[hsl(215_20%_35%)]" />
+            <XCircle className="w-3.5 h-3.5 text-slate-400" />
             {job.missing_skills.map((skill) => (
               <span
                 key={skill}
-                className="text-xs font-mono px-2 py-0.5 rounded bg-[hsl(220_15%_14%)] text-[hsl(215_20%_40%)] border border-[hsl(220_15%_20%)]"
+                className="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200"
               >
                 {skill}
               </span>
@@ -115,7 +115,7 @@ export default function JobCard({ job, index }: JobCardProps) {
 
       {/* Actions */}
       {job.doc_url && (
-        <div className="mt-4 pt-4 border-t border-[hsl(220_15%_18%)]">
+        <div className="mt-4 pt-4 border-t border-sky-100">
           <a
             href={job.doc_url}
             target="_blank"

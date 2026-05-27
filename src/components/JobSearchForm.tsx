@@ -38,16 +38,16 @@ export default function JobSearchForm({ onSubmit, loading }: JobSearchFormProps)
 
       {/* Intro */}
       <div className="text-center mb-10">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[hsl(188_94%_55%/0.3)] bg-[hsl(188_94%_55%/0.08)] mb-4">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-sky-200 bg-sky-50 mb-4">
           <Zap className="w-3.5 h-3.5 text-primary" />
           <span className="text-xs font-mono text-primary tracking-wide">PIPELINE READY</span>
         </div>
-        <h1 className="text-3xl font-bold text-white mb-2">
+        <h1 className="text-3xl font-bold text-slate-950 mb-2">
           AI Job Intelligence Dashboard
         </h1>
-        <p className="text-[hsl(215_20%_60%)] text-sm leading-relaxed max-w-lg mx-auto">
-          Set up your LinkedIn search, paste your resume, describe your target role —
-          then the pipeline scrapes, scores, and tailors everything automatically.
+        <p className="text-slate-600 text-sm leading-relaxed max-w-lg mx-auto">
+          Paste your LinkedIn job search URL, choose how many listings to scrape —
+          then the pipeline evaluates each role with GPT-4, tailors your resume, and logs everything to Google Sheets automatically.
         </p>
       </div>
 
@@ -55,14 +55,14 @@ export default function JobSearchForm({ onSubmit, loading }: JobSearchFormProps)
 
         {/* ── SECTION 1: LinkedIn URL ── */}
         <div className="card p-5 space-y-4">
-          <p className="text-xs font-mono text-[hsl(215_20%_50%)] uppercase tracking-wider">
+          <p className="text-xs font-mono text-slate-500 uppercase tracking-wider">
             Step 1 — LinkedIn Search
           </p>
 
           {/* How-to hint */}
-          <div className="flex gap-3 p-3 rounded-lg bg-[hsl(188_94%_55%/0.05)] border border-[hsl(188_94%_55%/0.12)]">
+          <div className="flex gap-3 p-3 rounded-lg bg-sky-50 border border-sky-100">
             <ExternalLink className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-            <p className="text-xs text-[hsl(215_20%_60%)] leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               Go to{" "}
               <span className="text-primary font-mono">linkedin.com/jobs</span>
               {" "}→ search your role → apply filters → copy the full URL from your browser.
@@ -71,7 +71,7 @@ export default function JobSearchForm({ onSubmit, loading }: JobSearchFormProps)
 
           {/* LinkedIn URL */}
           <div className="space-y-1.5">
-            <label className="text-xs font-mono text-[hsl(215_20%_60%)] uppercase tracking-wider flex items-center gap-1.5">
+            <label className="text-xs font-mono text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
               <Link className="w-3.5 h-3.5" />
               LinkedIn Job Search URL <span className="text-[hsl(0_84%_60%)]">*</span>
             </label>
@@ -83,10 +83,10 @@ export default function JobSearchForm({ onSubmit, loading }: JobSearchFormProps)
               }}
               placeholder="https://www.linkedin.com/jobs/search/?keywords=AI+Engineer&location=Remote&f_WT=2"
               rows={2}
-              className={`w-full bg-[hsl(220_15%_9%)] border rounded-lg px-4 py-3 text-sm text-white placeholder:text-[hsl(215_20%_30%)] focus:outline-none focus:ring-1 transition-colors resize-none font-mono text-xs leading-relaxed ${
+              className={`w-full bg-white border rounded-lg px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 transition-colors resize-none font-mono text-xs leading-relaxed ${
                 urlError
                   ? "border-[hsl(0_84%_60%/0.6)] focus:border-[hsl(0_84%_60%)] focus:ring-[hsl(0_84%_60%/0.2)]"
-                  : "border-[hsl(220_15%_20%)] focus:border-[hsl(188_94%_55%)] focus:ring-[hsl(188_94%_55%/0.3)]"
+                  : "border-sky-100 focus:border-[hsl(222_89%_56%)] focus:ring-[hsl(222_89%_56%/0.2)]"
               }`}
             />
             {urlError && (
@@ -99,7 +99,7 @@ export default function JobSearchForm({ onSubmit, loading }: JobSearchFormProps)
 
           {/* Job Count */}
           <div className="space-y-1.5">
-            <label className="text-xs font-mono text-[hsl(215_20%_60%)] uppercase tracking-wider flex items-center gap-1.5">
+            <label className="text-xs font-mono text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
               <Hash className="w-3.5 h-3.5" />
               Number of Jobs to Scrape
             </label>
@@ -111,15 +111,15 @@ export default function JobSearchForm({ onSubmit, loading }: JobSearchFormProps)
                   onClick={() => setForm({ ...form, jobCount: count })}
                   className={`py-2.5 rounded-lg border text-sm font-mono font-medium transition-all ${
                     form.jobCount === count
-                      ? "border-[hsl(188_94%_55%)] bg-[hsl(188_94%_55%/0.12)] text-primary"
-                      : "border-[hsl(220_15%_20%)] bg-[hsl(220_15%_9%)] text-[hsl(215_20%_55%)] hover:border-[hsl(220_15%_30%)] hover:text-white"
+                      ? "border-[hsl(222_89%_56%)] bg-[hsl(222_89%_56%/0.1)] text-primary"
+                      : "border-sky-100 bg-white text-slate-600 hover:border-sky-300 hover:text-slate-950"
                   }`}
                 >
                   {count}
                 </button>
               ))}
             </div>
-            <p className="text-xs text-[hsl(215_20%_40%)]">
+            <p className="text-xs text-slate-500">
               Higher counts take longer — GPT-4 scores every listing individually.
             </p>
           </div>
@@ -129,7 +129,7 @@ export default function JobSearchForm({ onSubmit, loading }: JobSearchFormProps)
         <button
           type="submit"
           disabled={loading}
-          className="w-full gradient-primary text-[hsl(220_18%_8%)] font-semibold py-4 rounded-lg flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-90 active:scale-[0.99] transition-all text-sm"
+          className="w-full gradient-primary text-white font-semibold py-4 rounded-lg flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-90 active:scale-[0.99] transition-all text-sm shadow-lg shadow-blue-500/20"
         >
           <Zap className="w-4 h-4" />
           Start Pipeline
@@ -137,7 +137,7 @@ export default function JobSearchForm({ onSubmit, loading }: JobSearchFormProps)
       </form>
 
       {/* Footer */}
-      <p className="text-center text-xs text-[hsl(215_20%_35%)] mt-5 font-mono">
+      <p className="text-center text-xs text-slate-400 mt-5 font-mono">
         Powered by n8n · Apify · OpenAI GPT-4 · Google Docs API
       </p>
     </div>

@@ -47,7 +47,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[hsl(220_18%_8%)]">
+    <div className="min-h-screen bg-[hsl(195_55%_97%)]">
       <Header liveIndicator={appState === "running"} />
 
       <main className="max-w-6xl mx-auto px-6 py-12">
@@ -81,15 +81,15 @@ export default function App() {
           <div className="max-w-2xl mx-auto animate-fade-in">
             <div className="card border-[hsl(0_84%_60%/0.3)] bg-[hsl(0_84%_60%/0.05)] p-8 text-center">
               <AlertCircle className="w-10 h-10 text-[hsl(0_84%_60%)] mx-auto mb-4" />
-              <h2 className="text-xl font-bold text-white mb-2">Pipeline Failed</h2>
-              <p className="text-sm text-[hsl(215_20%_60%)] mb-2 leading-relaxed max-w-md mx-auto">
+              <h2 className="text-xl font-bold text-slate-950 mb-2">Pipeline Failed</h2>
+              <p className="text-sm text-slate-600 mb-2 leading-relaxed max-w-md mx-auto">
                 {error}
               </p>
               {error?.includes("VITE_N8N_WEBHOOK_URL") && (
-                <div className="mt-4 p-3 rounded-lg bg-[hsl(220_15%_9%)] border border-[hsl(220_15%_20%)] text-left">
-                  <p className="text-xs font-mono text-[hsl(215_20%_50%)] mb-1">Quick fix:</p>
+                <div className="mt-4 p-3 rounded-lg bg-sky-50 border border-sky-100 text-left">
+                  <p className="text-xs font-mono text-slate-500 mb-1">Quick fix:</p>
                   <p className="text-xs font-mono text-[hsl(188_94%_55%)]">
-                    Create a <span className="text-white">.env</span> file and add:
+                    Create a <span className="text-slate-950">.env</span> file and add:
                   </p>
                   <code className="block mt-1 text-xs font-mono text-[hsl(38_92%_60%)] whitespace-pre">
                     VITE_N8N_WEBHOOK_URL=https://your-n8n.com/webhook/xxx
@@ -98,7 +98,7 @@ export default function App() {
               )}
               <button
                 onClick={handleReset}
-                className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-white bg-[hsl(220_15%_16%)] hover:bg-[hsl(220_15%_20%)] border border-[hsl(220_15%_24%)] px-4 py-2.5 rounded-lg transition-all"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-slate-700 bg-white hover:bg-sky-50 border border-sky-100 hover:border-sky-200 px-4 py-2.5 rounded-lg transition-all"
               >
                 <RotateCcw className="w-4 h-4" />
                 Try Again

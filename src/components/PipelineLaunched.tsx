@@ -55,22 +55,22 @@ export default function PipelineLaunched({ params, onReset }: PipelineLaunchedPr
         <div className="w-14 h-14 rounded-full bg-[hsl(142_71%_45%/0.15)] flex items-center justify-center mx-auto mb-4">
           <CheckCircle2 className="w-7 h-7 text-[hsl(142_71%_45%)]" />
         </div>
-        <h2 className="text-xl font-bold text-white mb-1">Pipeline Started Successfully</h2>
-        <p className="text-sm text-[hsl(215_20%_55%)]">
+        <h2 className="text-xl font-bold text-slate-950 mb-1">Pipeline Started Successfully</h2>
+        <p className="text-sm text-slate-600">
           n8n received your request and the workflow is now running in the background.
         </p>
       </div>
 
       {/* What was submitted */}
       <div className="card p-5 space-y-3">
-        <p className="text-xs font-mono text-[hsl(215_20%_50%)] uppercase tracking-wider">Submitted Parameters</p>
+        <p className="text-xs font-mono text-slate-500 uppercase tracking-wider">Submitted Parameters</p>
         <div className="space-y-2 text-sm">
           <div className="flex gap-3">
-            <span className="text-[hsl(215_20%_45%)] w-28 flex-shrink-0">LinkedIn URL</span>
-            <span className="text-white font-mono text-xs truncate">{params.linkedinUrl}</span>
+            <span className="text-slate-500 w-28 flex-shrink-0">LinkedIn URL</span>
+            <span className="text-slate-950 font-mono text-xs truncate">{params.linkedinUrl}</span>
           </div>
           <div className="flex gap-3">
-            <span className="text-[hsl(215_20%_45%)] w-28 flex-shrink-0">Jobs to scrape</span>
+            <span className="text-slate-500 w-28 flex-shrink-0">Jobs to scrape</span>
             <span className="text-primary font-mono font-bold">{params.jobCount}</span>
           </div>
 
@@ -80,10 +80,10 @@ export default function PipelineLaunched({ params, onReset }: PipelineLaunchedPr
       {/* Pipeline progress */}
       <div className="card p-5 space-y-4">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-mono text-[hsl(215_20%_50%)] uppercase tracking-wider">
+          <p className="text-xs font-mono text-slate-500 uppercase tracking-wider">
             Pipeline Progress
           </p>
-          <div className="flex items-center gap-2 text-xs font-mono text-[hsl(215_20%_45%)]">
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
             <Clock className="w-3.5 h-3.5" />
             {formatElapsed(elapsed)} elapsed
           </div>
@@ -92,10 +92,10 @@ export default function PipelineLaunched({ params, onReset }: PipelineLaunchedPr
         {/* Progress bar */}
         <div>
           <div className="flex justify-between text-xs font-mono mb-1.5">
-            <span className="text-[hsl(215_20%_50%)]">{PIPELINE_STAGES[currentStage]?.label}</span>
+            <span className="text-slate-500">{PIPELINE_STAGES[currentStage]?.label}</span>
             <span className="text-primary">{progressPct}%</span>
           </div>
-          <div className="h-2 rounded-full bg-[hsl(220_15%_18%)] overflow-hidden">
+          <div className="h-2 rounded-full bg-sky-100 overflow-hidden">
             <div
               className="h-full gradient-primary rounded-full transition-all duration-700 ease-out"
               style={{ width: `${progressPct}%` }}
@@ -117,8 +117,8 @@ export default function PipelineLaunched({ params, onReset }: PipelineLaunchedPr
                   isDone || isFinished
                     ? "text-[hsl(142_71%_45%)]"
                     : isRunning
-                    ? "text-white bg-[hsl(188_94%_55%/0.06)]"
-                    : "text-[hsl(215_20%_30%)]"
+                    ? "text-slate-950 bg-[hsl(222_89%_56%/0.06)]"
+                    : "text-slate-400"
                 }`}
               >
                 {isDone || isFinished ? (
@@ -126,10 +126,10 @@ export default function PipelineLaunched({ params, onReset }: PipelineLaunchedPr
                 ) : isRunning ? (
                   <Loader2 className="w-3.5 h-3.5 flex-shrink-0 animate-spin text-primary" />
                 ) : (
-                  <span className="w-3.5 h-3.5 flex-shrink-0 rounded-full border border-[hsl(215_20%_25%)]" />
+                  <span className="w-3.5 h-3.5 flex-shrink-0 rounded-full border border-slate-300" />
                 )}
                 <span className="font-mono">{stage.label}</span>
-                <span className="text-[hsl(215_20%_35%)] ml-auto">{stage.sublabel}</span>
+                <span className="text-slate-400 ml-auto">{stage.sublabel}</span>
               </div>
             );
           })}
@@ -137,14 +137,14 @@ export default function PipelineLaunched({ params, onReset }: PipelineLaunchedPr
       </div>
 
       {/* Where to find results */}
-      <div className="card p-5 border-[hsl(188_94%_55%/0.2)] bg-[hsl(188_94%_55%/0.04)] space-y-3">
+      <div className="card p-5 border-sky-200 bg-sky-50 space-y-3">
         <p className="text-xs font-mono text-primary uppercase tracking-wider">Where Are My Results?</p>
-        <p className="text-sm text-[hsl(215_20%_65%)] leading-relaxed">
+        <p className="text-sm text-slate-600 leading-relaxed">
           n8n is running the full pipeline in the background — scraping LinkedIn,
           scoring each job with GPT-4, generating tailored resumes, and logging
           everything to your Google Sheet.
         </p>
-        <p className="text-sm text-white font-medium">
+        <p className="text-sm text-slate-950 font-medium">
           Check your Google Sheets in <span className="text-primary">2–5 minutes</span> to see all results.
         </p>
         <a
@@ -161,7 +161,7 @@ export default function PipelineLaunched({ params, onReset }: PipelineLaunchedPr
       {/* Run another */}
       <button
         onClick={onReset}
-        className="w-full flex items-center justify-center gap-2 text-sm font-medium text-[hsl(215_20%_60%)] hover:text-white border border-[hsl(220_15%_20%)] hover:border-[hsl(220_15%_30%)] py-3 rounded-lg transition-all"
+        className="w-full flex items-center justify-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-950 border border-sky-100 hover:border-sky-300 py-3 rounded-lg transition-all"
       >
         <RotateCcw className="w-4 h-4" />
         Run Another Search
