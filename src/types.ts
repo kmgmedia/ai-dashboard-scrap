@@ -1,5 +1,9 @@
+export type JobSource = "linkedin" | "indeed";
+
 export interface FormData {
+  source: JobSource;
   linkedinUrl: string;
+  indeedUrl: string;
   jobCount: number;
 }
 
@@ -39,15 +43,45 @@ export interface PipelineStage {
   id: number;
   label: string;
   sublabel: string;
-  duration: number; // estimated ms to animate this stage
+  duration: number;
 }
 
 export const PIPELINE_STAGES: PipelineStage[] = [
-  { id: 0, label: "Trigger",          sublabel: "Pipeline started",              duration: 1500  },
-  { id: 1, label: "Apify Scrape",     sublabel: "Collecting LinkedIn listings",  duration: 28000 },
-  { id: 2, label: "Normalize",        sublabel: "Deduplicating results",         duration: 6000  },
-  { id: 3, label: "AI Evaluate",      sublabel: "GPT-4 scoring each job",        duration: 55000 },
-  { id: 4, label: "Resume Rewrite",   sublabel: "Tailoring for top matches",     duration: 28000 },
-  { id: 5, label: "Generate Docs",    sublabel: "Creating Google Docs",          duration: 14000 },
-  { id: 6, label: "Log to Sheets",    sublabel: "Writing audit trail",           duration: 3500  },
+  { id: 0, label: "Trigger", sublabel: "Pipeline started", duration: 1500 },
+  {
+    id: 1,
+    label: "Apify Scrape",
+    sublabel: "Collecting job listings",
+    duration: 28000,
+  },
+  {
+    id: 2,
+    label: "Normalize",
+    sublabel: "Deduplicating results",
+    duration: 6000,
+  },
+  {
+    id: 3,
+    label: "AI Evaluate",
+    sublabel: "GPT-4 scoring each job",
+    duration: 55000,
+  },
+  {
+    id: 4,
+    label: "Resume Rewrite",
+    sublabel: "Tailoring for top matches",
+    duration: 28000,
+  },
+  {
+    id: 5,
+    label: "Generate Docs",
+    sublabel: "Creating Google Docs",
+    duration: 14000,
+  },
+  {
+    id: 6,
+    label: "Log to Sheets",
+    sublabel: "Writing audit trail",
+    duration: 3500,
+  },
 ];
