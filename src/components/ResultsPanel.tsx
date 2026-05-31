@@ -36,6 +36,7 @@ export default function ResultsPanel({ result, params, onReset, durationSeconds 
   const ts = result.timestamp
     ? new Date(result.timestamp).toLocaleString()
     : new Date().toLocaleString();
+  const sourceUrl = params.source === "indeed" ? params.indeedUrl : params.linkedinUrl;
 
   return (
     <div className="max-w-3xl mx-auto animate-fade-in">
@@ -50,7 +51,7 @@ export default function ResultsPanel({ result, params, onReset, durationSeconds 
           <h2 className="text-2xl font-bold text-slate-950">
             Pipeline Results
           </h2>
-          <p className="text-xs text-slate-500 font-mono mt-1 max-w-lg truncate">{params.linkedinUrl}</p>
+          <p className="text-xs text-slate-500 font-mono mt-1 max-w-lg truncate">{sourceUrl}</p>
           <p className="text-xs text-slate-500 font-mono mt-0.5">
             {ts} · {params.jobCount} jobs requested
             {durationSeconds && <> · Completed in {durationSeconds}s</>}

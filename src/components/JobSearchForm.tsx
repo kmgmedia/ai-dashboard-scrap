@@ -18,7 +18,7 @@ const PLATFORM_CONFIG = {
         - search your role - apply filters - copy the full URL from your browser.
       </>
     ),
-    validate: (url: string) => url.includes("linkedin.com/jobs"),
+    validate: (url: string) => isLinkedInUrl(url),
     errorMsg: "URL must be a LinkedIn Jobs search link (linkedin.com/jobs/...)",
     placeholder:
       "https://www.linkedin.com/jobs/search/?keywords=AI+Engineer&location=Remote&f_WT=2",
@@ -32,7 +32,7 @@ const PLATFORM_CONFIG = {
         search your role - apply filters - copy the full URL from your browser.
       </>
     ),
-    validate: (url: string) => url.includes("indeed.com"),
+    validate: (url: string) => isIndeedUrl(url),
     errorMsg: "URL must be an Indeed job search link (indeed.com/jobs?...)",
     placeholder: "https://www.indeed.com/jobs?q=AI+Engineer&l=Remote",
     inputLabel: "Indeed Job Search URL",
@@ -79,10 +79,16 @@ export default function JobSearchForm({
   };
 
   const handleUrlChange = (value: string) => {
+    const detectedSource = getSourceFromUrl(value) ?? source;
+
+    if (detectedSource !== source) {
+      setSource(detectedSource);
+    }
+
     setForm((f) =>
-      source === "linkedin"
-        ? { ...f, linkedinUrl: value }
-        : { ...f, indeedUrl: value },
+      detectedSource === "linkedin"
+        ? { ...f, source: detectedSource, linkedinUrl: value }
+        : { ...f, source: detectedSource, indeedUrl: value },
     );
     if (urlError) setUrlError("");
   };
@@ -204,4 +210,40 @@ export default function JobSearchForm({
       </p>
     </div>
   );
+}
+
+function getSourceFromUrl(url: string): JobSource | null {
+  if (isIndeedUrl(url)) return "indeed";
+  if (isLinkedInUrl(url)) return "linkedin";
+  return null;
+}
+
+function isIndeedUrl(url: string) {
+  const host = getHostname(url);
+  return host === "indeed.com" || host.endsWith(".indeed.com");
+}
+
+function isLinkedInUrl(url: string) {
+  const host = getHostname(url);
+  const path = getPathname(url);
+  return (
+    (host === "linkedin.com" || host.endsWith(".linkedin.com")) &&
+    path.startsWith("/jobs")
+  );
+}
+
+function getHostname(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+  } catch {
+    return url.toLowerCase();
+  }
+}
+
+function getPathname(url: string) {
+  try {
+    return new URL(url).pathname.toLowerCase();
+  } catch {
+    return "";
+  }
 }

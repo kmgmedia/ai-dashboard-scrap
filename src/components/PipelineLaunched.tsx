@@ -46,6 +46,8 @@ export default function PipelineLaunched({ params, onReset }: PipelineLaunchedPr
   }, []);
 
   const progressPct = Math.round(((currentStage + 1) / PIPELINE_STAGES.length) * 100);
+  const sourceLabel = params.source === "indeed" ? "Indeed" : "LinkedIn";
+  const sourceUrl = params.source === "indeed" ? params.indeedUrl : params.linkedinUrl;
 
   return (
     <div className="max-w-2xl mx-auto animate-fade-in space-y-5">
@@ -66,8 +68,8 @@ export default function PipelineLaunched({ params, onReset }: PipelineLaunchedPr
         <p className="text-xs font-mono text-slate-500 uppercase tracking-wider">Submitted Parameters</p>
         <div className="space-y-2 text-sm">
           <div className="flex gap-3">
-            <span className="text-slate-500 w-28 flex-shrink-0">LinkedIn URL</span>
-            <span className="text-slate-950 font-mono text-xs truncate">{params.linkedinUrl}</span>
+            <span className="text-slate-500 w-28 flex-shrink-0">{sourceLabel} URL</span>
+            <span className="text-slate-950 font-mono text-xs truncate">{sourceUrl}</span>
           </div>
           <div className="flex gap-3">
             <span className="text-slate-500 w-28 flex-shrink-0">Jobs to scrape</span>
@@ -140,7 +142,7 @@ export default function PipelineLaunched({ params, onReset }: PipelineLaunchedPr
       <div className="card p-5 border-sky-200 bg-sky-50 space-y-3">
         <p className="text-xs font-mono text-primary uppercase tracking-wider">Where Are My Results?</p>
         <p className="text-sm text-slate-600 leading-relaxed">
-          n8n is running the full pipeline in the background — scraping LinkedIn,
+          n8n is running the full pipeline in the background - scraping {sourceLabel},
           scoring each job with GPT-4, generating tailored resumes, and logging
           everything to your Google Sheet.
         </p>

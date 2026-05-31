@@ -58,6 +58,8 @@ export default function PipelineProgress({ params }: PipelineProgressProps) {
 
   const completedCount = stageStatuses.filter((s) => s === "done").length;
   const progressPct = Math.round((completedCount / PIPELINE_STAGES.length) * 100);
+  const sourceLabel = params.source === "indeed" ? "Indeed" : "LinkedIn";
+  const sourceUrl = params.source === "indeed" ? params.indeedUrl : params.linkedinUrl;
 
   return (
     <div className="max-w-3xl mx-auto animate-fade-in">
@@ -69,10 +71,10 @@ export default function PipelineProgress({ params }: PipelineProgressProps) {
         </div>
         <h2 className="text-2xl font-bold text-slate-950 mb-1">Processing your request</h2>
         <p className="text-sm text-slate-600">
-          Scraping <span className="font-mono text-primary">{params.jobCount}</span> jobs from LinkedIn
+          Scraping <span className="font-mono text-primary">{params.jobCount}</span> jobs from {sourceLabel}
         </p>
         <p className="text-xs font-mono text-slate-400 mt-1 max-w-lg mx-auto truncate px-4">
-          {params.linkedinUrl}
+          {sourceUrl}
         </p>
       </div>
 
@@ -143,7 +145,7 @@ export default function PipelineProgress({ params }: PipelineProgressProps) {
                   {stage.label}
                 </p>
                 <p className="text-xs text-slate-500 font-mono mt-0.5">
-                  {stage.sublabel}
+                  {stage.id === 1 ? `Collecting ${sourceLabel} listings` : stage.sublabel}
                 </p>
               </div>
 
